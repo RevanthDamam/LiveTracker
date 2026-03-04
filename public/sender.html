@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveTracker - Sender</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <header>
+        <h2>LiveTracker - Sender</h2>
+    </header>
+    <main style="max-width: 800px;">
+        <div class="info-panel">
+            <h3>You are sharing your location!</h3>
+            <p>Send this link to your friend:</p>
+            <div class="link-box" id="shareLink">Generating link...</div>
+            <button id="copyBtn" style="margin-top: 10px; width: auto;">Copy Link</button>
+        </div>
+        <div id="map"></div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/sender.js"></script>
+</body>
+</html>

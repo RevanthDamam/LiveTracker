@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveTracker - Share Your Location</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2>LiveTracker</h2>
+    </header>
+    <main>
+        <div class="card">
+            <h1>Share Your Live Location</h1>
+            <p>Generate a unique tracking link and send it to your friends so they can follow your journey in real-time.</p>
+            <button id="startBtn">Start Sharing Location</button>
+        </div>
+    </main>
+    <script>
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/create-session');
+                const data = await response.json();
+                if (data.sessionId) {
+                    window.location.href = `/share/${data.sessionId}`;
+                }
+            } catch (error) {
+                console.error('Error creating session:', error);
+                alert('Could not start a session. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
